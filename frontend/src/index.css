@@ -1,0 +1,596 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #000000;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.App {
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Animated Space Background */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+    background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+}
+
+/* Glowing Orbs */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+    animation: float 25s infinite ease-in-out;
+}
+
+.orb-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #0099ff, #0066ff, transparent);
+    top: -10%;
+    left: -10%;
+    animation-delay: 0s;
+}
+
+.orb-2 {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #00ccff, #0099ff, transparent);
+    top: 50%;
+    right: -5%;
+    animation-delay: 7s;
+}
+
+.orb-3 {
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, #0066ff, #003399, transparent);
+    bottom: -10%;
+    left: 40%;
+    animation-delay: 14s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+    }
+    25% {
+        transform: translate(100px, -80px) scale(1.2) rotate(90deg);
+    }
+    50% {
+        transform: translate(-50px, 120px) scale(0.8) rotate(180deg);
+    }
+    75% {
+        transform: translate(-120px, -60px) scale(1.1) rotate(270deg);
+    }
+}
+
+/* Shooting Stars */
+.shooting-star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px 2px rgba(0, 153, 255, 0.8);
+    animation: shooting 3s linear infinite;
+}
+
+@keyframes shooting {
+    0% {
+        transform: translateX(0) translateY(0);
+        opacity: 1;
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-500px) translateY(300px);
+        opacity: 0;
+    }
+}
+
+.shooting-star:nth-child(1) { top: 10%; left: 80%; animation-delay: 0s; }
+.shooting-star:nth-child(2) { top: 30%; left: 70%; animation-delay: 1.5s; }
+.shooting-star:nth-child(3) { top: 50%; left: 90%; animation-delay: 3s; }
+.shooting-star:nth-child(4) { top: 20%; left: 60%; animation-delay: 4.5s; }
+.shooting-star:nth-child(5) { top: 70%; left: 85%; animation-delay: 6s; }
+.shooting-star:nth-child(6) { top: 40%; left: 75%; animation-delay: 7.5s; }
+
+/* Stars Background */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle 4s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+/* Particles */
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: radial-gradient(circle, #0099ff, transparent);
+    border-radius: 50%;
+    animation: floatParticle 8s infinite ease-in-out;
+}
+
+@keyframes floatParticle {
+    0%, 100% {
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(-800px) translateX(100px);
+    }
+}
+
+/* Enhanced Glowing Button */
+.glow-btn {
+    position: relative;
+    padding: 18px 50px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #0099ff, #00ccff);
+    border: 2px solid rgba(0, 153, 255, 0.5);
+    border-radius: 50px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow:
+            0 0 30px rgba(0, 153, 255, 0.6),
+            inset 0 0 20px rgba(255, 255, 255, 0.1);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.glow-btn:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow:
+            0 0 50px rgba(0, 153, 255, 1),
+            0 0 100px rgba(0, 204, 255, 0.5),
+            inset 0 0 30px rgba(255, 255, 255, 0.2);
+    border-color: #00ccff;
+}
+
+.glow-btn:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+.glow-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.glow-btn:hover::before {
+    width: 400px;
+    height: 400px;
+}
+
+.glow-btn::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+            45deg,
+            transparent,
+            rgba(255, 255, 255, 0.1),
+            transparent
+    );
+    transform: rotate(45deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+/* Animated Glass Card */
+.glass-card {
+    background: rgba(10, 25, 47, 0.7);
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(0, 153, 255, 0.3);
+    border-radius: 30px;
+    padding: 40px;
+    box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.5),
+            0 0 50px rgba(0, 153, 255, 0.2),
+            inset 0 0 20px rgba(0, 153, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-10px);
+    box-shadow:
+            0 15px 50px rgba(0, 0, 0, 0.7),
+            0 0 80px rgba(0, 153, 255, 0.4),
+            inset 0 0 30px rgba(0, 153, 255, 0.2);
+    border-color: rgba(0, 204, 255, 0.6);
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+            45deg,
+            transparent,
+            rgba(0, 153, 255, 0.1),
+            transparent
+    );
+    animation: cardShine 4s infinite;
+}
+
+@keyframes cardShine {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Feature Card */
+.feature-card {
+    background: rgba(0, 153, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 153, 255, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(0, 153, 255, 0.2);
+    border-color: rgba(0, 204, 255, 0.6);
+    box-shadow: 0 10px 40px rgba(0, 153, 255, 0.4);
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.feature-card:hover::before {
+    left: 100%;
+}
+
+/* Enhanced Input */
+.glow-input {
+    width: 100%;
+    padding: 18px 25px;
+    font-size: 16px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(0, 153, 255, 0.4);
+    border-radius: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.glow-input:focus {
+    border-color: #0099ff;
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow:
+            0 0 30px rgba(0, 153, 255, 0.4),
+            inset 0 0 10px rgba(0, 153, 255, 0.2);
+    transform: scale(1.02);
+}
+
+.glow-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Video Container */
+.video-container {
+    position: relative;
+    background: #000;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow:
+            0 0 40px rgba(0, 153, 255, 0.4),
+            0 10px 50px rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(0, 153, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.video-container:hover {
+    box-shadow:
+            0 0 60px rgba(0, 153, 255, 0.6),
+            0 15px 60px rgba(0, 0, 0, 0.7);
+    transform: scale(1.02);
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Enhanced Control Button */
+.control-btn {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 153, 255, 0.5);
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 153, 255, 0.3);
+}
+
+.control-btn:hover {
+    background: rgba(0, 153, 255, 0.4);
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 0 0 40px rgba(0, 153, 255, 0.6);
+    border-color: #00ccff;
+}
+
+.control-btn:active {
+    transform: scale(1.05) rotate(0deg);
+}
+
+.control-btn.active {
+    background: linear-gradient(135deg, #0099ff, #00ccff);
+    box-shadow: 0 0 30px rgba(0, 153, 255, 0.8);
+}
+
+.control-btn.danger {
+    background: rgba(255, 0, 0, 0.3);
+    border-color: rgba(255, 0, 0, 0.5);
+}
+
+.control-btn.danger:hover {
+    background: rgba(255, 0, 0, 0.6);
+    box-shadow: 0 0 40px rgba(255, 0, 0, 0.6);
+}
+
+/* Pulse Ring Effect */
+.control-btn::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 153, 255, 0.5);
+    animation: pulseRing 2s infinite;
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Chat Styles */
+.chat-container {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(0, 153, 255, 0.3);
+    border-radius: 25px;
+    padding: 25px;
+    height: 450px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 40px rgba(0, 153, 255, 0.2);
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    padding-right: 10px;
+}
+
+.message {
+    background: rgba(0, 153, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 153, 255, 0.3);
+    padding: 12px 18px;
+    border-radius: 15px;
+    margin-bottom: 12px;
+    word-wrap: break-word;
+    animation: messageSlide 0.3s ease;
+    box-shadow: 0 0 15px rgba(0, 153, 255, 0.1);
+}
+
+@keyframes messageSlide {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.message.own {
+    background: linear-gradient(135deg, rgba(0, 153, 255, 0.3), rgba(0, 204, 255, 0.3));
+    margin-left: auto;
+    max-width: 70%;
+    border-color: rgba(0, 204, 255, 0.5);
+    animation: messageSlideRight 0.3s ease;
+}
+
+@keyframes messageSlideRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Emoji Reactions */
+.emoji-reaction {
+    position: absolute;
+    font-size: 56px;
+    animation: floatUp 2.5s ease-out forwards;
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(0, 153, 255, 0.8));
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 1;
+        transform: translateY(0) scale(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-120px) scale(1.8) rotate(180deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-250px) scale(1) rotate(360deg);
+    }
+}
+
+/* Loading Animation */
+.loading {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    border: 3px solid rgba(0, 153, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #0099ff;
+    animation: spin 0.8s linear infinite;
+    box-shadow: 0 0 15px rgba(0, 153, 255, 0.5);
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05);
+    }
+}
+
+.pulse {
+    animation: pulse 2s infinite;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #0099ff, #0066ff);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 153, 255, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #00ccff, #0099ff);
+    box-shadow: 0 0 20px rgba(0, 153, 255, 0.8);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .glow-btn {
+        padding: 15px 35px;
+        font-size: 16px;
+    }
+
+    .glass-card {
+        padding: 25px;
+    }
+
+    .control-btn {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+
+    .shooting-star {
+        display: none;
+    }
+}
